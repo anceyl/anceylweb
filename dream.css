@@ -1,0 +1,188 @@
+:root{
+    --bg:#2b3447;
+    --card:rgba(70,74,88,.78);
+    --title:#6bb4ff;
+    --text:#5ea8f0;
+    --nav-h:45px;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 900;
+    color: #6bc4f7;
+    background: #0e1420;
+    overflow-x: hidden;
+    padding-top: calc(var(--nav-h) + 36px);
+
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+nav
+{
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 34px;
+    padding: 14px 36px;
+    border-radius: 14px;
+    background: rgba(40, 40, 48, .72);
+    backdrop-filter: blur(8px);
+    animation: navIn .8s ease both;
+    white-space: nowrap;
+}
+
+nav a{
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s, transform .3s;
+}
+
+nav a:hover{
+    border-color: #196297;
+    transform: translateY(-2px);
+}
+
+
+@keyframes
+navIn{from{
+    opacity: 0;
+    transform: translate(-50%, -30px);
+} to{
+    opacity: 1;
+    transform: translate(-50%,0);
+}}
+
+.dpage{
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    color: #fff;
+    background: #3a2a2a url("pictures/bg6.jpg") center/cover fixed no-repeat;
+}
+
+.dpage::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 24, 40, .55);
+}
+
+h1{
+    text-align: center;
+    z-index: 0;
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(26px,5vw,44px);
+    margin:14px 0 18px;
+    letter-spacing:.5px;
+    text-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+
+.cards{
+    width: min(80% 800px);
+    margin: 0 auto;
+    padding: 6px 0 90px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px,5vw,44px);
+}
+
+
+
+.card{
+    width:min(92%,920px);
+    margin:0 auto clamp(22px,5vw,44px);
+    display:flex;align-items:center;gap:clamp(12px,2.6vw,28px);
+    padding:clamp(12px,2.4vw,24px);
+    background:var(--card);
+    backdrop-filter:blur(6px);
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,.28);
+    transform-origin:center;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, background .45s ease;
+    cursor:pointer;
+    outline:none;
+    animation:enter .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.card:nth-child(2){animation-delay:.12s}
+.card:nth-child(3){animation-delay:.24s}
+.card:nth-child(4){animation-delay:.36s}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:none}
+}
+
+.card.reverse{flex-direction:row-reverse}
+
+
+.pic{
+  flex:0 0 42%;
+  aspect-ratio:4/3;
+  border-radius:10px;
+  overflow:hidden;
+  transition:flex-basis .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1), filter .45s;
+}
+.pic img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block
+}
+
+
+.info{flex:1;min-width:0}
+
+.info h2{
+  color:var(--title);font-weight:800;
+  font-size:clamp(14px,2.6vw,24px);
+  margin-bottom:6px;
+  transition:font-size .45s cubic-bezier(.2,.8,.2,1), letter-spacing .45s;
+}
+
+.info p{
+  color:var(--text);font-weight:700;
+  font-size:clamp(7px,1.35vw,12px);
+  line-height:1.45;
+  transition:font-size .45s cubic-bezier(.2,.8,.2,1), line-height .45s;
+}
+
+
+.card:hover, .card:focus-visible{
+  transform:scale(1.08);
+  z-index:5;
+  background:rgba(82,88,106,.9);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+.card:hover .pic,
+.card:focus-visible .pic{flex-basis:46%;transform:scale(1.04);filter:saturate(1.15)}
+.card:hover .info h2,
+.card:focus-visible .info h2{font-size:clamp(16px,3vw,28px);letter-spacing:.4px}
+.card:hover .info p,
+.card:focus-visible .info p{font-size:clamp(8px,1.55vw,14px);line-height:1.55}
+
+@media(max-width:700px){nav{gap:14px;padding:10px 16px;overflow-x:auto;max-width:94vw}nav a{font-size:13px}.name{right:5%}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+}

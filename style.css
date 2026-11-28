@@ -1,0 +1,129 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 900;
+    color: #6bc4f7;
+    background: #0e1420;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+nav
+{
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 34px;
+    padding: 14px 36px;
+    border-radius: 14px;
+    background: rgba(40, 40, 48, .72);
+    backdrop-filter: blur(8px);
+    animation: navIn .8s ease both;
+    white-space: nowrap;
+}
+
+nav a{
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s, transform .3s;
+}
+
+nav a:hover{
+    border-color: #196297;
+    transform: translateY(-2px);
+}
+
+
+
+@keyframes
+navIn{from{
+    opacity: 0;
+    transform: translate(-50%, -30px);
+} to{
+    opacity: 1;
+    transform: translate(-50%,0);
+}}
+
+.hero{
+    position: relative;
+    min-height: 100vh;
+    background: #5a3a3a url("pictures/bg1.jpg") center/cover no-repeat;
+    overflow: hidden;
+    animation: zoom 14s ease-out both;
+}
+.hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 24, 40, .55);
+}
+
+@keyframes zoom{from{
+    background-size: 112%;
+}to{
+    background-size: cover;
+}}
+
+.name{
+    position: absolute;
+    right: 6%;
+    bottom: 12%;
+    text-align: right;
+    line-height: .9;
+}
+
+.name h1{
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #6bc4f7;
+    animation: slideL 1s .3s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.name h2{
+    font-size: clamp (32px, 5.2vw, 60px);
+    font-weight: 600;
+    color: white;
+    animation: slideL 1s, .6 cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes
+slideL{from{
+    opacity: 0;
+    transform: translateX(120px);
+}to{
+    opacity: 1;
+    transform: none;
+}}
+
+.scroll{
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    font-size: 13px;
+    opacity: .85;
+    animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob{50%{transform: translateY(8px);}}
+@media(max-width:700px){nav{gap:14px;padding:10px 16px;overflow-x:auto;max-width:94vw}nav a{font-size:13px}.name{right:5%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
